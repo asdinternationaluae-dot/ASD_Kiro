@@ -24,11 +24,11 @@ export default function SectionHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.5 }}
-        className={`inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-cyan-300/90 mb-4 ${
+        className={`inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-brand-600 mb-4 ${
           align === 'center' ? 'justify-center' : ''
         }`}
       >
-        <span className="h-px w-8 bg-cyan-300/60" />
+        <span className="h-px w-8 bg-brand-300" />
         {eyebrow}
       </motion.div>
       <motion.h2
@@ -36,7 +36,7 @@ export default function SectionHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.6, delay: 0.05 }}
-        className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.05] tracking-tight"
+        className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.05] tracking-tight text-ink-900"
       >
         {title}
       </motion.h2>
@@ -46,7 +46,7 @@ export default function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.12 }}
-          className="mt-4 text-base md:text-lg text-slate-300/85 leading-relaxed"
+          className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed"
         >
           {description}
         </motion.p>

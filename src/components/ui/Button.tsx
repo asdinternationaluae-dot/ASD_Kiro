@@ -3,7 +3,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-type Variant = 'primary' | 'ghost' | 'outline';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'outline';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
@@ -13,11 +13,13 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const styles: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-cyan-300 to-mint-300 text-ink-900 hover:shadow-glow hover:brightness-110',
+    'bg-brand-600 text-white hover:bg-brand-700 shadow-glow-brand',
+  secondary:
+    'bg-leaf-500 text-white hover:bg-leaf-600 shadow-glow-leaf',
   ghost:
-    'bg-white/5 text-white hover:bg-white/10 border border-white/10',
+    'bg-white text-brand-700 hover:bg-brand-50 border border-brand-100',
   outline:
-    'bg-transparent text-white border border-cyan-300/40 hover:bg-cyan-300/10 hover:border-cyan-300',
+    'bg-transparent text-brand-700 border border-brand-200 hover:bg-brand-50 hover:border-brand-400',
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
