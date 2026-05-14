@@ -4,6 +4,11 @@ export const site = {
   tagline: 'Innovation for your health',
   description:
     'A leading medical company based in the UAE, dedicated to advancing human health through pharmaceutical-grade nutritional supplements.',
+  /** ISO date stamped at build time. Useful for cache busting and as a
+   *  visible "last deployed" indicator in the footer. */
+  builtAt: process.env.VERCEL_GIT_COMMIT_SHA
+    ? `${new Date().toISOString().slice(0, 10)} · ${process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7)}`
+    : new Date().toISOString().slice(0, 10),
   contact: {
     email: 'info@asdinternational.co',
     phone: '+971 2 245 9549',

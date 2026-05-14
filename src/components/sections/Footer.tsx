@@ -174,7 +174,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
           <p className="text-xs text-ink-500 font-mono">
-            Built with care · Innovation for your health
+            Built with care · {site.builtAt}
           </p>
         </div>
       </div>
