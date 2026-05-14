@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+dist/
+
+# misc
+.DS_Store
+*.pem
+*.log
+.vercel
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts.bak
