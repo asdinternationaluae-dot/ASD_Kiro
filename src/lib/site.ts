@@ -8,10 +8,21 @@ export const site = {
     email: 'info@asdinternational.co',
     phone: '+971 2 245 9549',
     address: 'Block 2 - Store No.3, ICAD III, Abu Dhabi, UAE',
+    addressLines: [
+      'Block 2 - Store No.3',
+      'Abu Dhabi Industrial City - ICAD III',
+      'Abu Dhabi, UAE',
+    ],
+    linkedin:
+      'https://www.linkedin.com/company/asd-international-medical-requisites',
+    mapsEmbedUrl:
+      'https://maps.google.com/maps?q=ASD%20International%20Medical%20Requisites%20LLC&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    mapsLink:
+      'https://www.google.com/maps/search/?api=1&query=ASD+International+Medical+Requisites+LLC',
   },
   stats: [
     { label: 'Countries Served', value: 12, suffix: '+' },
-    { label: 'Premium Products', value: 18, suffix: '' },
+    { label: 'Premium Products', value: 11, suffix: '' },
     { label: 'Patients Helped', value: 250, suffix: 'k+' },
     { label: 'Quality Guaranteed', value: 100, suffix: '%' },
   ],
@@ -29,11 +40,20 @@ export const site = {
       body: 'Trusted by healthcare professionals and patients worldwide.',
     },
   ],
+  partners: [
+    {
+      name: 'Fulton Pharma',
+      country: 'Italy',
+      kind: 'Pharmaceutical Partner',
+      blurb:
+        'A premier European pharmaceutical company. ASD International collaborates with Fulton Pharma to distribute specialized medical lines including the high-performance INPRO portfolio.',
+    },
+  ],
   nav: [
-    { href: '#home', label: 'Home' },
-    { href: '#products', label: 'Products' },
-    { href: '#about', label: 'About' },
-    { href: '#partners', label: 'Partners' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/', label: 'Home' },
+    { href: '/products', label: 'Products' },
+    { href: '/#about', label: 'About' },
+    { href: '/#partners', label: 'Partners' },
+    { href: '/#contact', label: 'Contact' },
   ],
 };

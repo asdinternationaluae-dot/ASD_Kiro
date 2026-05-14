@@ -10,7 +10,7 @@ const icons = [Atom, ShieldCheck, Sparkles];
 export default function Values() {
   return (
     <section id="about" className="relative py-24 md:py-32">
-      <div className="absolute inset-0 bg-aurora-medical opacity-50 pointer-events-none" />
+      <div className="absolute inset-0 bg-aurora-light opacity-60 pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-2 items-start">
@@ -25,7 +25,7 @@ export default function Values() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-slate-300/85 leading-relaxed text-base md:text-lg lg:mt-16"
+            className="text-ink-700 leading-relaxed text-base md:text-lg lg:mt-16"
           >
             We develop and deliver innovative, science-backed nutritional
             supplements that bridge the gap between pharmaceutical rigor and
@@ -45,23 +45,23 @@ export default function Values() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.6, delay: i * 0.08 }}
-                className="group relative rounded-2xl glass p-6 hover:bg-white/[0.06] transition-colors"
+                className="group relative rounded-2xl bg-white border border-brand-100 p-6 shadow-card hover:shadow-glow-brand transition-shadow"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-to-br from-cyan-300/20 to-mint-300/20 text-cyan-300 border border-cyan-300/20">
+                  <span className="grid place-items-center h-11 w-11 rounded-xl bg-brand-50 text-brand-600 border border-brand-100">
                     <Icon size={20} strokeWidth={2} />
                   </span>
-                  <span className="text-xs font-mono uppercase tracking-[0.18em] text-cyan-300/80">
+                  <span className="text-xs font-mono uppercase tracking-[0.18em] text-brand-600">
                     0{i + 1}
                   </span>
                 </div>
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-ink-900">
                   {v.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-300/80 leading-relaxed">
+                <p className="mt-2 text-sm text-ink-700 leading-relaxed">
                   {v.body}
                 </p>
-                <span className="absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-300 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </motion.li>
             );
           })}

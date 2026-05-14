@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Beaker } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { products as allProducts, getFeaturedProducts } from '@/lib/products';
 
@@ -11,7 +13,7 @@ const PillScene = dynamic(() => import('@/components/three/PillScene'), {
   ssr: false,
   loading: () => (
     <div className="grid place-items-center h-full">
-      <div className="h-16 w-16 rounded-full border border-cyan-300/30 animate-pulseRing" />
+      <div className="h-16 w-16 rounded-full border border-brand-200 animate-pulseRing" />
     </div>
   ),
 });
@@ -30,7 +32,7 @@ export default function Products() {
   }
 
   return (
-    <section id="products" className="relative py-24 md:py-32">
+    <section id="products-preview" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <SectionHeading
@@ -42,14 +44,14 @@ export default function Products() {
             <button
               onClick={prev}
               aria-label="Previous product"
-              className="grid place-items-center h-11 w-11 rounded-full border border-white/10 hover:border-cyan-300/40 hover:bg-cyan-300/10 transition-colors cursor-pointer"
+              className="grid place-items-center h-11 w-11 rounded-full bg-white border border-brand-100 hover:border-brand-300 hover:bg-brand-50 transition-colors cursor-pointer text-ink-700"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={next}
               aria-label="Next product"
-              className="grid place-items-center h-11 w-11 rounded-full border border-white/10 hover:border-cyan-300/40 hover:bg-cyan-300/10 transition-colors cursor-pointer"
+              className="grid place-items-center h-11 w-11 rounded-full bg-white border border-brand-100 hover:border-brand-300 hover:bg-brand-50 transition-colors cursor-pointer text-ink-700"
             >
               <ChevronRight size={18} />
             </button>
@@ -58,26 +60,41 @@ export default function Products() {
 
         {/* Featured carousel */}
         <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 relative rounded-3xl glass-strong holo-border overflow-hidden min-h-[420px]">
-            <div className="absolute inset-0 bg-aurora-medical" />
+          <div className="lg:col-span-5 relative rounded-3xl bg-white border border-brand-100 shadow-card holo-border overflow-hidden min-h-[460px]">
+            <div className="absolute inset-0 bg-aurora-light opacity-70" />
+
             <AnimatePresence mode="wait">
               <motion.div
-                key={product.slug}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.04 }}
+                key={`img-${product.slug}`}
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 1.04, y: -12 }}
                 transition={{ duration: 0.5 }}
-                className="absolute inset-0"
+                className="absolute inset-0 grid place-items-center p-8"
               >
-                <PillScene accent={product.accent} />
+                <div className="relative w-full h-full max-w-md">
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 80vw, 32vw"
+                    className="object-contain drop-shadow-[0_25px_60px_rgba(11,55,104,0.18)]"
+                    priority
+                  />
+                </div>
               </motion.div>
             </AnimatePresence>
 
+            {/* Subtle 3D capsule in corner */}
+            <div className="absolute bottom-3 right-3 h-24 w-24 opacity-90 pointer-events-none">
+              <PillScene accent={product.accent} />
+            </div>
+
             <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300/80">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-700 bg-white/80 rounded-full px-2.5 py-1 border border-brand-100">
                 {product.form}
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-mint-300/80">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-leaf-600 bg-white/80 rounded-full px-2.5 py-1 border border-leaf-100">
                 {String(active + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
               </span>
             </div>
@@ -91,95 +108,115 @@ export default function Products() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.4 }}
-                className="rounded-3xl glass p-7 md:p-9 h-full"
+                className="rounded-3xl bg-white border border-brand-100 shadow-card p-7 md:p-9 h-full"
               >
-                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-cyan-200">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-brand-700">
                   Featured · {product.category}
                 </span>
-                <h3 className="mt-5 font-display text-3xl md:text-4xl font-semibold tracking-tight">
+                <h3 className="mt-5 font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink-900">
                   {product.name}
                 </h3>
-                <p className="mt-2 text-cyan-300/90 text-sm">
+                <p className="mt-2 text-leaf-600 text-sm font-medium">
                   {product.tagline}
                 </p>
-                <p className="mt-5 text-slate-300/85 leading-relaxed">
+                <p className="mt-5 text-ink-700 leading-relaxed">
                   {product.description}
                 </p>
 
                 <div className="mt-7 grid gap-5 md:grid-cols-2">
                   <div>
-                    <div className="text-xs uppercase tracking-[0.18em] text-cyan-300/70 mb-2 font-mono">
+                    <div className="text-xs uppercase tracking-[0.18em] text-brand-600 mb-2 font-mono">
                       Active ingredients
                     </div>
-                    <ul className="space-y-1.5 text-sm text-slate-200/90">
-                      {product.ingredients.map((ing) => (
-                        <li key={ing} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
-                          {ing}
+                    <ul className="space-y-1.5 text-sm text-ink-800">
+                      {product.ingredients.slice(0, 6).map((ing) => (
+                        <li key={ing.name} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
+                          <span>
+                            <span className="text-ink-900">{ing.name}</span>
+                            <span className="text-ink-500"> · {ing.amount}</span>
+                          </span>
                         </li>
                       ))}
+                      {product.ingredients.length > 6 ? (
+                        <li className="text-xs text-ink-500 pl-3.5">
+                          +{product.ingredients.length - 6} more
+                        </li>
+                      ) : null}
                     </ul>
                   </div>
                   <div>
-                    <div className="text-xs uppercase tracking-[0.18em] text-cyan-300/70 mb-2 font-mono">
+                    <div className="text-xs uppercase tracking-[0.18em] text-brand-600 mb-2 font-mono">
                       Key benefits
                     </div>
-                    <ul className="space-y-1.5 text-sm text-slate-200/90">
-                      {product.benefits.map((b) => (
+                    <ul className="space-y-1.5 text-sm text-ink-800">
+                      {product.benefits.slice(0, 4).map((b) => (
                         <li key={b} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint-300" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-500" />
                           {b}
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
+
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-brand-700 hover:text-brand-800 cursor-pointer"
+                >
+                  See full product details
+                  <ArrowUpRight size={14} />
+                </Link>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
-        {/* All products grid */}
+        {/* Quick catalogue */}
         <div className="mt-16">
-          <div className="flex items-center gap-2 mb-6">
-            <Beaker size={16} className="text-cyan-300" />
-            <h3 className="font-display text-lg font-medium tracking-tight">
-              Full catalogue
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="font-display text-lg font-medium tracking-tight text-ink-900">
+              All products ({allProducts.length})
             </h3>
+            <Link
+              href="/products"
+              className="text-sm font-medium text-brand-700 hover:text-brand-800 cursor-pointer inline-flex items-center gap-1.5"
+            >
+              View full catalogue <ArrowUpRight size={14} />
+            </Link>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {allProducts.map((p, i) => (
+            {allProducts.slice(0, 8).map((p, i) => (
               <motion.li
                 key={p.slug}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: i * 0.04 }}
-                className="group rounded-2xl glass p-5 hover:bg-white/[0.06] transition-colors cursor-default"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full ${
-                      p.accent === 'cyan'
-                        ? 'bg-cyan-300 shadow-[0_0_10px_2px_rgba(31,207,255,0.5)]'
-                        : p.accent === 'mint'
-                          ? 'bg-mint-300 shadow-[0_0_10px_2px_rgba(61,230,176,0.5)]'
-                          : 'bg-navy-400 shadow-[0_0_10px_2px_rgba(59,110,224,0.5)]'
-                    }`}
-                  />
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
-                    {p.form}
-                  </span>
-                </div>
-                <div className="text-xs uppercase tracking-[0.16em] text-cyan-300/70 font-mono">
-                  {p.category}
-                </div>
-                <div className="font-display text-base font-semibold mt-1 tracking-tight">
-                  {p.name}
-                </div>
-                <p className="text-sm text-slate-300/75 mt-2 leading-relaxed line-clamp-2">
-                  {p.tagline}
-                </p>
+                <Link
+                  href={`/products/${p.slug}`}
+                  className="group block rounded-2xl bg-white border border-brand-100 p-5 hover:border-brand-200 hover:shadow-card transition-all cursor-pointer h-full"
+                >
+                  <div className="relative h-28 mb-4 grid place-items-center bg-aurora-light rounded-xl overflow-hidden">
+                    <Image
+                      src={p.image}
+                      alt={p.imageAlt}
+                      width={160}
+                      height={112}
+                      className="object-contain max-h-24 transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.16em] text-brand-600 font-mono">
+                    {p.category}
+                  </div>
+                  <div className="font-display text-base font-semibold mt-1 tracking-tight text-ink-900">
+                    {p.name}
+                  </div>
+                  <p className="text-sm text-ink-600 mt-1.5 leading-relaxed line-clamp-2">
+                    {p.tagline}
+                  </p>
+                </Link>
               </motion.li>
             ))}
           </ul>

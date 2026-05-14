@@ -6,13 +6,9 @@ import { Float, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 
 /**
- * Hero 3D scene for ASD International.
- * - A double-helix DNA strand (cyan + mint base pairs)
- * - An orbiting molecule cluster
- * - Floating particles (drug molecules in suspension)
- *
- * Designed to be lightweight, GPU-friendly, and respect prefers-reduced-motion
- * (Canvas pauses animation via the parent CSS rules).
+ * Hero 3D scene — DNA double helix + orbiting molecules + particle haze.
+ * Re-tuned for the light theme: brand blue (#0054A8) and leaf green (#24783C),
+ * softer emissive intensities so it reads cleanly on a near-white background.
  */
 
 const HELIX_HEIGHT = 6;
@@ -20,22 +16,28 @@ const HELIX_TURNS = 3;
 const HELIX_RADIUS = 0.9;
 const RUNGS = 36;
 
+const COLORS = {
+  blue: '#0054A8',
+  blueLight: '#3F87E0',
+  green: '#24783C',
+  greenLight: '#3DA45E',
+  bondTint: '#7FB1F2',
+} as const;
+
 function Helix() {
   const group = useRef<THREE.Group>(null);
 
   useFrame((_, dt) => {
-    if (group.current) {
-      group.current.rotation.y += dt * 0.25;
-    }
+    if (group.current) group.current.rotation.y += dt * 0.25;
   });
 
   const rungs = useMemo(() => {
-    const items = [] as Array<{
+    const items: Array<{
       a: [number, number, number];
       b: [number, number, number];
       mid: [number, number, number];
       key: number;
-    }>;
+    }> = [];
     for (let i = 0; i < RUNGS; i++) {
       const t = i / (RUNGS - 1);
       const y = (t - 0.5) * HELIX_HEIGHT;
@@ -62,40 +64,34 @@ function Helix() {
         const isOdd = i % 2 === 0;
         return (
           <group key={r.key}>
-            {/* Strand A node */}
             <mesh position={r.a}>
               <sphereGeometry args={[0.09, 16, 16]} />
               <meshStandardMaterial
-                color="#1FCFFF"
-                emissive="#1FCFFF"
-                emissiveIntensity={0.6}
-                roughness={0.2}
-                metalness={0.5}
+                color={COLORS.blue}
+                emissive={COLORS.blue}
+                emissiveIntensity={0.35}
+                roughness={0.25}
+                metalness={0.45}
               />
             </mesh>
-            {/* Strand B node */}
             <mesh position={r.b}>
               <sphereGeometry args={[0.09, 16, 16]} />
               <meshStandardMaterial
-                color="#3DE6B0"
-                emissive="#3DE6B0"
-                emissiveIntensity={0.6}
-                roughness={0.2}
-                metalness={0.5}
+                color={COLORS.green}
+                emissive={COLORS.green}
+                emissiveIntensity={0.35}
+                roughness={0.25}
+                metalness={0.45}
               />
             </mesh>
-            {/* Rung between them */}
-            <mesh
-              position={r.mid}
-              rotation={[0, -angleY, Math.PI / 2]}
-            >
+            <mesh position={r.mid} rotation={[0, -angleY, Math.PI / 2]}>
               <cylinderGeometry args={[0.025, 0.025, len, 8]} />
               <meshStandardMaterial
-                color={isOdd ? '#7EF4CE' : '#66E0FF'}
-                emissive={isOdd ? '#3DE6B0' : '#1FCFFF'}
-                emissiveIntensity={0.35}
+                color={isOdd ? COLORS.greenLight : COLORS.blueLight}
+                emissive={isOdd ? COLORS.green : COLORS.blue}
+                emissiveIntensity={0.18}
                 roughness={0.4}
-                metalness={0.3}
+                metalness={0.25}
               />
             </mesh>
           </group>
@@ -121,7 +117,6 @@ function Molecule({
     ref.current.rotation.y = state.clock.elapsedTime * 0.5;
   });
 
-  // Tetrahedral arrangement of atoms
   const atoms: [number, number, number][] = [
     [0, 0, 0],
     [0.6, 0.6, 0.6],
@@ -138,9 +133,9 @@ function Molecule({
           <meshStandardMaterial
             color={color}
             emissive={color}
-            emissiveIntensity={0.45}
-            roughness={0.25}
-            metalness={0.6}
+            emissiveIntensity={0.25}
+            roughness={0.3}
+            metalness={0.5}
           />
         </mesh>
       ))}
@@ -156,9 +151,9 @@ function Molecule({
           <mesh key={`b-${i}`} position={mid} quaternion={q}>
             <cylinderGeometry args={[0.03, 0.03, len, 8]} />
             <meshStandardMaterial
-              color="#B7FBE5"
-              emissive="#7EF4CE"
-              emissiveIntensity={0.2}
+              color={COLORS.bondTint}
+              emissive={COLORS.bondTint}
+              emissiveIntensity={0.1}
             />
           </mesh>
         );
@@ -179,7 +174,6 @@ function Particles({ count = 80 }: { count?: number }) {
   }, [count]);
 
   const ref = useRef<THREE.Points>(null);
-
   useFrame((_, dt) => {
     if (!ref.current) return;
     ref.current.rotation.y += dt * 0.04;
@@ -188,16 +182,13 @@ function Particles({ count = 80 }: { count?: number }) {
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.04}
-        color="#7EF4CE"
+        color={COLORS.blueLight}
         transparent
-        opacity={0.7}
+        opacity={0.55}
         sizeAttenuation
         depthWrite={false}
       />
@@ -212,26 +203,26 @@ export default function DnaHelix() {
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     >
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[5, 4, 5]} intensity={1.0} color="#B3F0FF" />
-      <pointLight position={[-4, -2, 4]} intensity={0.6} color="#3DE6B0" />
-      <pointLight position={[4, 2, -4]} intensity={0.5} color="#1E4FCF" />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[5, 4, 5]} intensity={1.1} color="#FFFFFF" />
+      <pointLight position={[-4, -2, 4]} intensity={0.55} color={COLORS.green} />
+      <pointLight position={[4, 2, -4]} intensity={0.5} color={COLORS.blue} />
 
       <Float speed={1.2} rotationIntensity={0.4} floatIntensity={0.6}>
         <Helix />
       </Float>
 
       <Float speed={1.5} rotationIntensity={0.6} floatIntensity={1}>
-        <Molecule position={[3.2, 1.6, -1]} color="#1FCFFF" scale={0.7} />
+        <Molecule position={[3.2, 1.6, -1]} color={COLORS.blue} scale={0.7} />
       </Float>
 
       <Float speed={1.8} rotationIntensity={0.6} floatIntensity={1.2}>
-        <Molecule position={[-3.4, -1.4, -0.5]} color="#3DE6B0" scale={0.55} />
+        <Molecule position={[-3.4, -1.4, -0.5]} color={COLORS.green} scale={0.55} />
       </Float>
 
       <Particles count={70} />
 
-      <Environment preset="night" />
+      <Environment preset="city" />
     </Canvas>
   );
 }

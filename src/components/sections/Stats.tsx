@@ -19,15 +19,15 @@ export default function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: i * 0.06 }}
-              className="rounded-2xl glass p-7 relative overflow-hidden"
+              className="rounded-2xl bg-white border border-brand-100 p-7 shadow-card relative overflow-hidden"
             >
-              <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-cyan-300/10 blur-2xl" />
+              <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-brand-100/60 blur-2xl" />
               <div className="font-display text-5xl md:text-6xl font-semibold leading-none tracking-tight">
                 <span className="text-gradient">
                   <Counter value={s.value} suffix={s.suffix} />
                 </span>
               </div>
-              <div className="mt-3 text-sm text-slate-300/80">{s.label}</div>
+              <div className="mt-3 text-sm text-ink-700">{s.label}</div>
             </motion.li>
           ))}
         </ul>

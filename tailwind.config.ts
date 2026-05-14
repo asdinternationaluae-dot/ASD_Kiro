@@ -5,37 +5,47 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Pharma-grade futuristic palette (UI-UX-Pro-Max compliant)
-        // Avoiding "AI purple/pink" anti-patterns for healthcare
+        // Brand-derived light palette.
+        // Source colors sampled from the official ASD International logo:
+        //   primary blue  #0054A8   (~75% of the mark)
+        //   primary green #24783C   (~25% of the mark)
+        // Light, clinical surfaces — pharmaceutical, trustworthy, modern.
+        brand: {
+          // Blue family (primary)
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#B6D5FB',
+          300: '#7FB1F2',
+          400: '#3F87E0',
+          500: '#1565CC',
+          600: '#0054A8', // exact logo blue
+          700: '#0A4485',
+          800: '#0B3768',
+          900: '#0A2748',
+        },
+        leaf: {
+          // Green family (secondary)
+          50: '#EEF8F1',
+          100: '#D7EFDD',
+          200: '#A8DDB6',
+          300: '#6FC487',
+          400: '#3DA45E',
+          500: '#24783C', // exact logo green
+          600: '#1E6231',
+          700: '#1A5028',
+          800: '#143E1F',
+          900: '#0E2C16',
+        },
         ink: {
-          900: '#030712',
-          800: '#06080F',
-          700: '#0B1020',
-          600: '#0F1A33',
-          500: '#152544',
-        },
-        mint: {
-          50: '#E6FFF7',
-          100: '#B7FBE5',
-          200: '#7EF4CE',
-          300: '#3DE6B0',
-          400: '#15CC92',
-          500: '#08A876',
-          600: '#06825B',
-        },
-        cyan: {
-          50: '#E6FBFF',
-          100: '#B3F0FF',
-          200: '#66E0FF',
-          300: '#1FCFFF',
-          400: '#00B8E6',
-          500: '#0096BF',
-        },
-        navy: {
-          400: '#3B6EE0',
-          500: '#1E4FCF',
-          600: '#173FA8',
-          700: '#0F2E80',
+          // Neutral surfaces
+          50: '#F7FAFD',
+          100: '#EEF3F8',
+          200: '#DDE5EE',
+          300: '#C2CDD9',
+          500: '#7A8AA0',
+          700: '#3A4A60',
+          800: '#1F2A3D',
+          900: '#0E1626',
         },
       },
       fontFamily: {
@@ -44,19 +54,24 @@ const config: Config = {
         mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular'],
       },
       backgroundImage: {
-        'aurora-medical':
-          'radial-gradient(60% 80% at 20% 10%, rgba(31,207,255,0.18) 0%, transparent 60%), radial-gradient(50% 70% at 85% 30%, rgba(61,230,176,0.16) 0%, transparent 60%), radial-gradient(40% 60% at 50% 100%, rgba(30,79,207,0.18) 0%, transparent 60%)',
+        // Soft, clinical aurora — brand blue + green wash on near-white
+        'aurora-light':
+          'radial-gradient(60% 80% at 15% 10%, rgba(0,84,168,0.12) 0%, transparent 60%), radial-gradient(50% 70% at 85% 25%, rgba(36,120,60,0.10) 0%, transparent 60%), radial-gradient(40% 60% at 50% 100%, rgba(0,84,168,0.10) 0%, transparent 60%)',
         'grid-faint':
-          'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+          'linear-gradient(rgba(11,55,104,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,55,104,0.06) 1px, transparent 1px)',
       },
       backgroundSize: {
         'grid-32': '32px 32px',
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(31,207,255,0.25), 0 10px 40px -10px rgba(31,207,255,0.35)',
-        'glow-mint':
-          '0 0 0 1px rgba(61,230,176,0.25), 0 10px 40px -10px rgba(61,230,176,0.35)',
-        soft: '0 1px 0 rgba(255,255,255,0.06) inset, 0 20px 60px -20px rgba(2,6,23,0.6)',
+        'glow-brand':
+          '0 0 0 1px rgba(0,84,168,0.18), 0 12px 36px -10px rgba(0,84,168,0.30)',
+        'glow-leaf':
+          '0 0 0 1px rgba(36,120,60,0.18), 0 12px 36px -10px rgba(36,120,60,0.28)',
+        soft:
+          '0 1px 0 rgba(255,255,255,0.6) inset, 0 18px 48px -22px rgba(11,55,104,0.18)',
+        card:
+          '0 1px 0 rgba(255,255,255,0.6) inset, 0 1px 2px rgba(11,55,104,0.05), 0 12px 32px -16px rgba(11,55,104,0.18)',
       },
       keyframes: {
         float: {
@@ -82,10 +97,10 @@ const config: Config = {
       },
       animation: {
         float: 'float 6s ease-in-out infinite',
-        shimmer: 'shimmer 3s linear infinite',
+        shimmer: 'shimmer 4s linear infinite',
         pulseRing: 'pulseRing 2.4s cubic-bezier(0.22,1,0.36,1) infinite',
         marquee: 'marquee 40s linear infinite',
-        gridDrift: 'gridDrift 18s linear infinite',
+        gridDrift: 'gridDrift 22s linear infinite',
       },
     },
   },

@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${sans.variable} ${display.variable} ${mono.variable}`}
     >
-      <body className="bg-ink-900 text-slate-100 font-sans">{children}</body>
+      <body className="bg-ink-50 text-ink-900 font-sans">{children}</body>
     </html>
   );
 }
